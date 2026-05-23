@@ -1,0 +1,73 @@
+---
+import '../styles.css'
+import '../styles/global.css'
+
+export interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="pl">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Rolltelling">
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.png" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+	</head>
+	<body class="flex flex-col min-h-screen bg-white">
+		<header class="py-0 bg-white border-b border-gray-200">
+			<div class="container mx-auto px-4 flex justify-center">
+				<img src="/logo.svg" alt="Logo" style="height: 200px; width: auto;" />
+			</div>
+		</header>
+
+		<nav class="bg-white border-b border-gray-200">
+			<div class="container max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+				<div class="flex gap-4">
+					<a href="/" class="text-gray-800 hover:text-blue-600 transition font-medium">O nas</a>
+					<a href="https://forum.rolltelling.pl/" class="text-gray-800 hover:text-blue-600 transition font-medium">Forum</a>
+					<a href="/faq" class="text-gray-800 hover:text-blue-600 transition font-medium">FAQ</a>
+				</div>
+				<div class="flex gap-6">
+					<a href="https://www.facebook.com/people/Rolltelling/61585218127607/" title="Facebook" class="hover:opacity-70 transition">
+						<img src="/facebook.png" alt="Facebook" style="width: 24px; height: 24px;" />
+					</a>
+					<a href="https://www.instagram.com/rolltelling/" title="Instagram" class="hover:opacity-70 transition">
+						<img src="/intagram.png" alt="Instagram" style="width: 24px; height: 24px;" />
+					</a>
+					<a href="https://discord.com/invite/5kF736qc56" title="Discord" class="hover:opacity-70 transition">
+						<img src="/discord.png" alt="Discord" style="width: 24px; height: 24px;" />
+					</a>
+				</div>
+			</div>
+		</nav>
+
+		<main class="flex-grow w-full px-4 py-8">
+			<div class="max-w-4xl mx-auto prose">
+				<slot />
+			</div>
+		</main>
+
+		<footer class="bg-gray-50 border-t border-gray-200 mt-12">
+			<div class="container mx-auto px-4 py-8">
+				<div class="text-center text-gray-600 text-sm mb-4">
+					<p>&copy; Rolltelling</p>
+				</div>
+				<div class="flex justify-center gap-4 text-gray-500 text-xs">
+					<a href="https://forum.rolltelling.pl/" class="hover:text-gray-700 transition">Forum</a>
+					<span>•</span>
+					<a href="https://forum.rolltelling.pl/groups/obs%C5%82uga" class="hover:text-gray-700 transition">Obsługa</a>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>
+
+
+
+

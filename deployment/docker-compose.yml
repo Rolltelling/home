@@ -1,0 +1,7 @@
+services:
+  home:
+    image: rolltelling/home:latest
+    restart: unless-stopped
+    container_name: rolltelling_home
+    ports:  
+      - 4321:4321
