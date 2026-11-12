@@ -1,0 +1,14 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const home = await getEntry("tworczosc", "index");
+const { Content } = home ? await home.render() : { Content: null };
+
+---
+
+<Layout title="Rolltelling – Twórczość">
+  <div>
+    <Content />
+  </div>
+</Layout>

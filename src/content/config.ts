@@ -13,4 +13,10 @@ const faq = defineCollection({
   }),
 });
 
-export const collections = { home, faq };
+const tworczosc = defineCollection({
+  schema: z.object({
+    content: z.string().optional(),
+  }),
+});
+
+export const collections = { home, faq, tworczosc };
