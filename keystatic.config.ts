@@ -1,4 +1,15 @@
 import { config, fields, collection, singleton } from '@keystatic/core';
+import { block } from '@keystatic/core/content-components';
+
+const banner = block({
+  label: 'Baner z linkiem',
+  schema: {
+    title: fields.text({ label: 'Tytuł', validation: { isRequired: true } }),
+    text: fields.text({ label: 'Tekst' }),
+    button: fields.text({ label: 'Przycisk', validation: { isRequired: true } }),
+    href: fields.text({ label: 'Link', validation: { isRequired: true } }),
+  },
+});
 
 export default config({
   storage: {
@@ -50,6 +61,7 @@ export default config({
               publicPath: '../../assets/images/home/',
             },
           },
+          components: { banner },
         }),
       },
     }),

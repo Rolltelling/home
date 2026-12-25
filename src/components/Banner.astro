@@ -1,0 +1,23 @@
+---
+export interface Props {
+	title: string;
+	text?: string;
+	button: string;
+	href: string;
+}
+
+const { title, text, button, href } = Astro.props;
+---
+
+<a
+	href={href}
+	class="not-prose group my-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 px-6 py-5 text-gray-900 dark:text-gray-100 no-underline transition"
+>
+	<span>
+		<span class="block text-xl font-bold leading-snug">{title}</span>
+		{text && <span class="mt-1 block text-base leading-snug text-gray-600 dark:text-gray-300">{text}</span>}
+	</span>
+	<span class="shrink-0 self-start sm:self-auto rounded-lg bg-[#fb962d] group-hover:bg-[#ffab52] px-5 py-2.5 font-semibold text-gray-900 transition">
+		{button} <span aria-hidden="true">→</span>
+	</span>
+</a>
